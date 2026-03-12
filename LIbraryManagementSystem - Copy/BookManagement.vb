@@ -1,7 +1,7 @@
 ﻿Imports System.Data.OleDb
 Public Class BookManagement
+    Dim con As New OleDbConnection("Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ADMIN\OneDrive\Documents\LibraryManagementSystem\LibraryManagementSystemDB1.accdb")
     Private selectedBookID As String = ""
-    Dim con As New OleDb.OleDbConnection("Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\Users\ADMIN\OneDrive\Documents\LibraryManagementSystem\LibraryManagementSystemDB1.accdb")
     Private Sub btnLoad_Click(sender As Object, e As EventArgs) Handles btnLoad.Click
         Try
             Dim sql As String
@@ -34,20 +34,20 @@ Public Class BookManagement
             Exit Sub
         End If
         Try
-            Dim sql As String
+            Dim sql As String = "INSERT INTO TblBooks ([BookID], [Title], [Author], [Category], [Quantity])" &
+                  "VALUES (@BookID, @Title, @Author, @Category, @Quantity)"
             Dim cmd As New OleDb.OleDbCommand
             Dim i As Integer
             con.Open()
-            sql = "INSERT INTO TblBooks ([BookID], [Title], [Author], [Category], [Quantity])" &
-                  "VALUES (@BookID, @Title, @Author, @Category, @Quantity)"
+            cmd.CommandText = sql
             cmd.Connection = con
             cmd.Parameters.AddWithValue("@BookID", txtBookId.Text)
             cmd.Parameters.AddWithValue("@Title", txtTitle.Text)
             cmd.Parameters.AddWithValue("@Author", txtAuthor.Text)
             cmd.Parameters.AddWithValue("@Category", cmbCategory.Text)
             cmd.Parameters.AddWithValue("@Quantity", CInt(txtQty.Text))
-            i = cmd.ExecuteNonQuery
-
+            i = cmd.ExecuteNonQuery()
+            MsgBox("Book added successfully")
         Catch ex As Exception
             MsgBox(ex.Message)
         Finally
@@ -150,4 +150,6 @@ Public Class BookManagement
         Dim qty As Integer
         qty = Val(txtQty.Text)
     End Sub
+
+
 End Class

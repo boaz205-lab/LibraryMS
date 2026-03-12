@@ -65,7 +65,7 @@ Partial Class BookManagement
         ' 
         lblHeader.AutoSize = True
         lblHeader.BackColor = Color.Transparent
-        lblHeader.Font = New Font("Segoe UI", 11.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblHeader.Font = New Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblHeader.ForeColor = Color.Transparent
         lblHeader.Location = New Point(421, 24)
         lblHeader.Name = "lblHeader"
@@ -87,7 +87,7 @@ Partial Class BookManagement
         GroupBox1.Controls.Add(lblAuthor)
         GroupBox1.Controls.Add(lblTitle)
         GroupBox1.Controls.Add(lblBookId)
-        GroupBox1.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        GroupBox1.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         GroupBox1.ForeColor = Color.FromArgb(CByte(0), CByte(51), CByte(102))
         GroupBox1.Location = New Point(32, 132)
         GroupBox1.Name = "GroupBox1"
@@ -137,7 +137,7 @@ Partial Class BookManagement
         ' lblQty
         ' 
         lblQty.AutoSize = True
-        lblQty.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblQty.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblQty.ForeColor = Color.Black
         lblQty.Location = New Point(708, 109)
         lblQty.Name = "lblQty"
@@ -148,9 +148,9 @@ Partial Class BookManagement
         ' lblCategory
         ' 
         lblCategory.AutoSize = True
-        lblCategory.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblCategory.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblCategory.ForeColor = Color.Black
-        lblCategory.Location = New Point(617, 47)
+        lblCategory.Location = New Point(617, 45)
         lblCategory.Name = "lblCategory"
         lblCategory.Size = New Size(100, 25)
         lblCategory.TabIndex = 3
@@ -159,7 +159,7 @@ Partial Class BookManagement
         ' lblAuthor
         ' 
         lblAuthor.AutoSize = True
-        lblAuthor.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblAuthor.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblAuthor.ForeColor = Color.Black
         lblAuthor.Location = New Point(52, 168)
         lblAuthor.Name = "lblAuthor"
@@ -170,7 +170,7 @@ Partial Class BookManagement
         ' lblTitle
         ' 
         lblTitle.AutoSize = True
-        lblTitle.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblTitle.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblTitle.ForeColor = Color.Black
         lblTitle.Location = New Point(74, 109)
         lblTitle.Name = "lblTitle"
@@ -181,7 +181,7 @@ Partial Class BookManagement
         ' lblBookId
         ' 
         lblBookId.AutoSize = True
-        lblBookId.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold)
+        lblBookId.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         lblBookId.ForeColor = Color.Black
         lblBookId.Location = New Point(44, 53)
         lblBookId.Name = "lblBookId"
@@ -205,7 +205,8 @@ Partial Class BookManagement
         ' btnSearch
         ' 
         btnSearch.BackColor = Color.SteelBlue
-        btnSearch.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        btnSearch.FlatStyle = FlatStyle.Flat
+        btnSearch.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         btnSearch.ForeColor = Color.Transparent
         btnSearch.Location = New Point(955, 27)
         btnSearch.Name = "btnSearch"
@@ -234,7 +235,7 @@ Partial Class BookManagement
         ' lblSearch
         ' 
         lblSearch.AutoSize = True
-        lblSearch.Font = New Font("Segoe UI", 9.0F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        lblSearch.Font = New Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         lblSearch.Location = New Point(44, 42)
         lblSearch.Name = "lblSearch"
         lblSearch.Size = New Size(79, 25)
@@ -244,7 +245,9 @@ Partial Class BookManagement
         ' btnAdd
         ' 
         btnAdd.BackColor = Color.SteelBlue
-        btnAdd.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+        btnAdd.FlatAppearance.BorderSize = 0
+        btnAdd.FlatStyle = FlatStyle.Flat
+        btnAdd.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
         btnAdd.ForeColor = Color.Transparent
         btnAdd.Location = New Point(35, 349)
         btnAdd.Name = "btnAdd"
@@ -256,7 +259,9 @@ Partial Class BookManagement
         ' btnUpdate
         ' 
         btnUpdate.BackColor = Color.SteelBlue
-        btnUpdate.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+        btnUpdate.FlatAppearance.BorderSize = 0
+        btnUpdate.FlatStyle = FlatStyle.Flat
+        btnUpdate.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
         btnUpdate.ForeColor = Color.Transparent
         btnUpdate.Location = New Point(234, 349)
         btnUpdate.Name = "btnUpdate"
@@ -268,7 +273,9 @@ Partial Class BookManagement
         ' btnDel
         ' 
         btnDel.BackColor = Color.DarkRed
-        btnDel.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+        btnDel.FlatAppearance.BorderSize = 0
+        btnDel.FlatStyle = FlatStyle.Flat
+        btnDel.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
         btnDel.ForeColor = Color.Transparent
         btnDel.Location = New Point(413, 349)
         btnDel.Name = "btnDel"
@@ -280,7 +287,9 @@ Partial Class BookManagement
         ' btnClr
         ' 
         btnClr.BackColor = Color.DarkSeaGreen
-        btnClr.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+        btnClr.FlatAppearance.BorderSize = 0
+        btnClr.FlatStyle = FlatStyle.Flat
+        btnClr.Font = New Font("Segoe UI", 10F, FontStyle.Bold)
         btnClr.ForeColor = Color.Transparent
         btnClr.Location = New Point(605, 349)
         btnClr.Name = "btnClr"
@@ -301,6 +310,7 @@ Partial Class BookManagement
         ' btnLoad
         ' 
         btnLoad.BackColor = Color.OrangeRed
+        btnLoad.FlatStyle = FlatStyle.Flat
         btnLoad.Location = New Point(32, 514)
         btnLoad.Name = "btnLoad"
         btnLoad.Size = New Size(123, 45)
@@ -310,7 +320,7 @@ Partial Class BookManagement
         ' 
         ' BookManagement
         ' 
-        AutoScaleDimensions = New SizeF(10.0F, 25.0F)
+        AutoScaleDimensions = New SizeF(10F, 25F)
         AutoScaleMode = AutoScaleMode.Font
         BackColor = Color.LightGray
         ClientSize = New Size(1208, 675)

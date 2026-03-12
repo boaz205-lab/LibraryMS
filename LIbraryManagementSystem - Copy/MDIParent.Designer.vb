@@ -38,14 +38,16 @@ Partial Class MDIParent
         btnQuickBooks = New Button()
         mnuMain = New MenuStrip()
         mnuFile = New ToolStripMenuItem()
+        ViewUsersToolStripMenuItem = New ToolStripMenuItem()
         mnuBooks = New ToolStripMenuItem()
         BookManagementToolStripMenuItem = New ToolStripMenuItem()
-        SearchBooksToolStripMenuItem = New ToolStripMenuItem()
         mnuBorrowing = New ToolStripMenuItem()
         mnuReports = New ToolStripMenuItem()
         mnuHelp = New ToolStripMenuItem()
+        NewSessionToolStripMenuItem = New ToolStripMenuItem()
         Timer1 = New Timer(components)
         dgvhBooks = New DataGridView()
+        ExitToolStripMenuItem = New ToolStripMenuItem()
         Panel1.SuspendLayout()
         GroupBox2.SuspendLayout()
         GroupBox1.SuspendLayout()
@@ -107,6 +109,8 @@ Partial Class MDIParent
         ' btnhSearch
         ' 
         btnhSearch.BackColor = Color.Navy
+        btnhSearch.FlatAppearance.BorderSize = 0
+        btnhSearch.FlatStyle = FlatStyle.Flat
         btnhSearch.Location = New Point(1007, 18)
         btnhSearch.Name = "btnhSearch"
         btnhSearch.Size = New Size(177, 46)
@@ -132,6 +136,8 @@ Partial Class MDIParent
         ' btnExit
         ' 
         btnExit.BackColor = Color.OrangeRed
+        btnExit.FlatAppearance.BorderSize = 0
+        btnExit.FlatStyle = FlatStyle.Flat
         btnExit.Location = New Point(275, 321)
         btnExit.Name = "btnExit"
         btnExit.Size = New Size(112, 34)
@@ -165,6 +171,8 @@ Partial Class MDIParent
         ' btnQuickReports
         ' 
         btnQuickReports.BackColor = Color.DeepSkyBlue
+        btnQuickReports.FlatAppearance.BorderSize = 0
+        btnQuickReports.FlatStyle = FlatStyle.Flat
         btnQuickReports.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnQuickReports.ForeColor = Color.Transparent
         btnQuickReports.Location = New Point(477, 193)
@@ -177,6 +185,8 @@ Partial Class MDIParent
         ' btnQuickBorrowing
         ' 
         btnQuickBorrowing.BackColor = Color.DeepSkyBlue
+        btnQuickBorrowing.FlatAppearance.BorderSize = 0
+        btnQuickBorrowing.FlatStyle = FlatStyle.Flat
         btnQuickBorrowing.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnQuickBorrowing.ForeColor = Color.Transparent
         btnQuickBorrowing.Location = New Point(261, 193)
@@ -189,6 +199,8 @@ Partial Class MDIParent
         ' btnQuickBooks
         ' 
         btnQuickBooks.BackColor = Color.DeepSkyBlue
+        btnQuickBooks.FlatAppearance.BorderSize = 0
+        btnQuickBooks.FlatStyle = FlatStyle.Flat
         btnQuickBooks.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
         btnQuickBooks.ForeColor = Color.Transparent
         btnQuickBooks.Location = New Point(54, 193)
@@ -202,7 +214,7 @@ Partial Class MDIParent
         ' 
         mnuMain.BackColor = Color.Cyan
         mnuMain.ImageScalingSize = New Size(24, 24)
-        mnuMain.Items.AddRange(New ToolStripItem() {mnuFile, mnuBooks, mnuBorrowing, mnuReports, mnuHelp})
+        mnuMain.Items.AddRange(New ToolStripItem() {mnuFile, mnuBooks, mnuBorrowing, mnuReports, mnuHelp, NewSessionToolStripMenuItem})
         mnuMain.Location = New Point(0, 0)
         mnuMain.Name = "mnuMain"
         mnuMain.Size = New Size(1213, 33)
@@ -211,13 +223,20 @@ Partial Class MDIParent
         ' 
         ' mnuFile
         ' 
+        mnuFile.DropDownItems.AddRange(New ToolStripItem() {ViewUsersToolStripMenuItem, ExitToolStripMenuItem})
         mnuFile.Name = "mnuFile"
         mnuFile.Size = New Size(54, 29)
         mnuFile.Text = "File"
         ' 
+        ' ViewUsersToolStripMenuItem
+        ' 
+        ViewUsersToolStripMenuItem.Name = "ViewUsersToolStripMenuItem"
+        ViewUsersToolStripMenuItem.Size = New Size(270, 34)
+        ViewUsersToolStripMenuItem.Text = "View Students"
+        ' 
         ' mnuBooks
         ' 
-        mnuBooks.DropDownItems.AddRange(New ToolStripItem() {BookManagementToolStripMenuItem, SearchBooksToolStripMenuItem})
+        mnuBooks.DropDownItems.AddRange(New ToolStripItem() {BookManagementToolStripMenuItem})
         mnuBooks.Name = "mnuBooks"
         mnuBooks.Size = New Size(77, 29)
         mnuBooks.Text = "Books"
@@ -225,14 +244,8 @@ Partial Class MDIParent
         ' BookManagementToolStripMenuItem
         ' 
         BookManagementToolStripMenuItem.Name = "BookManagementToolStripMenuItem"
-        BookManagementToolStripMenuItem.Size = New Size(265, 34)
+        BookManagementToolStripMenuItem.Size = New Size(270, 34)
         BookManagementToolStripMenuItem.Text = "Book Management"
-        ' 
-        ' SearchBooksToolStripMenuItem
-        ' 
-        SearchBooksToolStripMenuItem.Name = "SearchBooksToolStripMenuItem"
-        SearchBooksToolStripMenuItem.Size = New Size(265, 34)
-        SearchBooksToolStripMenuItem.Text = "Search Books"
         ' 
         ' mnuBorrowing
         ' 
@@ -252,8 +265,15 @@ Partial Class MDIParent
         mnuHelp.Size = New Size(65, 29)
         mnuHelp.Text = "Help"
         ' 
+        ' NewSessionToolStripMenuItem
+        ' 
+        NewSessionToolStripMenuItem.Name = "NewSessionToolStripMenuItem"
+        NewSessionToolStripMenuItem.Size = New Size(128, 29)
+        NewSessionToolStripMenuItem.Text = "New Session"
+        ' 
         ' dgvhBooks
         ' 
+        dgvhBooks.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         dgvhBooks.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
         dgvhBooks.Location = New Point(1, 524)
         dgvhBooks.MultiSelect = False
@@ -263,6 +283,12 @@ Partial Class MDIParent
         dgvhBooks.SelectionMode = DataGridViewSelectionMode.FullRowSelect
         dgvhBooks.Size = New Size(1213, 264)
         dgvhBooks.TabIndex = 2
+        ' 
+        ' ExitToolStripMenuItem
+        ' 
+        ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
+        ExitToolStripMenuItem.Size = New Size(270, 34)
+        ExitToolStripMenuItem.Text = "Exit "
         ' 
         ' MDIParent
         ' 
@@ -300,7 +326,6 @@ Partial Class MDIParent
     Friend WithEvents btnQuickBooks As Button
     Friend WithEvents Label2 As Label
     Friend WithEvents BookManagementToolStripMenuItem As ToolStripMenuItem
-    Friend WithEvents SearchBooksToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents btnExit As Button
     Friend WithEvents Timer1 As Timer
     Friend WithEvents GroupBox2 As GroupBox
@@ -309,4 +334,7 @@ Partial Class MDIParent
     Friend WithEvents lbSearch As Label
     Friend WithEvents cmbSearchBy As ComboBox
     Friend WithEvents dgvhBooks As DataGridView
+    Friend WithEvents ViewUsersToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents NewSessionToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents ExitToolStripMenuItem As ToolStripMenuItem
 End Class
